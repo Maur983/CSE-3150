@@ -1,0 +1,68 @@
+@startuml
+
+enum EC_ENGINE_TYPE {
+  EC_ENGINE_4CYL
+  EC_ENGINE_6CYL
+  EC_ENGINE_ELECTRIC
+}
+
+interface ECPart {
+  +GetCost() : int
+}
+
+class ECEngine {
+  -type : EC_ENGINE_TYPE
+  +GetCost() : int
+}
+class ECWheel {
+  -size : int
+  +GetCost() : int
+}
+class ECLight {
+  +GetCost() : int
+}
+
+class ECMotorVehicle {
+  -pe : ECEngine
+  -listWheels : vector<ECWheel>
+  -listLights : vector<ECLight>
+  -discount : int
+  -taxRate : double
+  +SetEngine(ECEngine*) : void
+  +AddWheel(ECWheel) : void
+  +AddLight(ECLight) : void
+  +GetPrice() : double
+  +{abstract} GetDiscount() : double
+  +{abstract} GetTaxRate() : double
+}
+
+class ECCar {
+  +GetDiscount() : double
+  +GetTaxRate() : double
+  +ECCar(EC_ENGINE_TYPE, int)
+}
+
+class ECTruck {
+  +GetDiscount() : double
+  +GetTaxRate() : double
+  +ECTruck(int, int)
+}
+
+class ECMotocycle {
+  +GetDiscount() : double
+  +GetTaxRate() : double
+  +ECMotocycle()
+}
+
+EC_ENGINE_TYPE <|-- ECEngine
+ECPart <|-- ECEngine
+ECPart <|-- ECWheel
+ECPart <|-- ECLight
+ECMotorVehicle <|-- ECCar
+ECMotorVehicle <|-- ECTruck
+ECMotorVehicle <|-- ECMotocycle
+ECMotorVehicle *-- "1" ECEngine : contains >
+ECMotorVehicle *-- "*" ECWheel : contains >
+ECMotorVehicle *-- "*" ECLight : contains >
+
+@enduml
